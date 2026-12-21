@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bikeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="bikeFrame" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="bikeWheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#374151"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bikeBg)"/>
+  <circle cx="400" cy="220" r="180" fill="#10b981" opacity="0.10"/>
+
+  <!-- Road Line -->
+  <line x1="120" y1="380" x2="680" y2="380" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Motorcycle Illustration -->
+  <g transform="translate(160, 140)">
+    <!-- Rear Wheel -->
+    <circle cx="90" cy="190" r="50" fill="url(#bikeWheel)"/>
+    <circle cx="90" cy="190" r="32" fill="#1f2937" stroke="#6b7280" stroke-width="4"/>
+    <circle cx="90" cy="190" r="12" fill="#9ca3af"/>
+
+    <!-- Front Wheel -->
+    <circle cx="390" cy="190" r="50" fill="url(#bikeWheel)"/>
+    <circle cx="390" cy="190" r="32" fill="#1f2937" stroke="#6b7280" stroke-width="4"/>
+    <circle cx="390" cy="190" r="12" fill="#9ca3af"/>
+
+    <!-- Swingarm & Engine -->
+    <line x1="90" y1="190" x2="220" y2="185" stroke="#4b5563" stroke-width="12" stroke-linecap="round"/>
+    <rect x="180" y="145" width="85" height="55" rx="10" fill="#374151" stroke="#4b5563" stroke-width="3"/>
+    <!-- Exhaust pipe -->
+    <path d="M 210 185 L 280 200 L 100 205" fill="none" stroke="#9ca3af" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Main Frame / Chassis -->
+    <line x1="220" y1="185" x2="230" y2="95" stroke="url(#bikeFrame)" stroke-width="14" stroke-linecap="round"/>
+    <line x1="220" y1="185" x2="350" y2="95" stroke="url(#bikeFrame)" stroke-width="14" stroke-linecap="round"/>
+    <line x1="230" y1="95" x2="350" y2="95" stroke="url(#bikeFrame)" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- Fuel Tank -->
+    <path d="M 230 95 Q 260 55 320 65 Q 360 70 350 95 Z" fill="url(#bikeFrame)"/>
+
+    <!-- Seat -->
+    <path d="M 160 95 Q 200 95 240 100 L 220 115 L 155 110 Z" fill="#1f2937" stroke="#111827" stroke-width="2"/>
+
+    <!-- Front Fork & Handlebars -->
+    <line x1="390" y1="190" x2="335" y2="55" stroke="#9ca3af" stroke-width="10" stroke-linecap="round"/>
+    <!-- Handlebar & Headlight -->
+    <circle cx="335" cy="50" r="8" fill="#e5e7eb"/>
+    <path d="M 320 48 L 350 48" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 355 60 L 375 65 L 365 75 Z" fill="#fef08a"/>
+  </g>
+
+  <!-- Tag / Badge -->
+  <rect x="300" y="420" width="200" height="34" rx="17" fill="#1f2937" stroke="#10b981" stroke-width="1.5"/>
+  <text x="400" y="442" fill="#6ee7b7" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.5">DRIVEEASE BIKE</text>
+</svg>

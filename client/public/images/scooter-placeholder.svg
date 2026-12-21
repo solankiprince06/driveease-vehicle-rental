@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="scooterBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="scooterBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="scooterWheel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3f3f46"/>
+      <stop offset="100%" stop-color="#18181b"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#scooterBg)"/>
+  <circle cx="400" cy="220" r="180" fill="#a855f7" opacity="0.10"/>
+
+  <!-- Road Line -->
+  <line x1="120" y1="380" x2="680" y2="380" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Scooter Illustration -->
+  <g transform="translate(170, 150)">
+    <!-- Rear Wheel -->
+    <circle cx="90" cy="185" r="42" fill="url(#scooterWheel)"/>
+    <circle cx="90" cy="185" r="26" fill="#27272a" stroke="#71717a" stroke-width="3"/>
+    <circle cx="90" cy="185" r="10" fill="#a1a1aa"/>
+
+    <!-- Front Wheel -->
+    <circle cx="370" cy="185" r="42" fill="url(#scooterWheel)"/>
+    <circle cx="370" cy="185" r="26" fill="#27272a" stroke="#71717a" stroke-width="3"/>
+    <circle cx="370" cy="185" r="10" fill="#a1a1aa"/>
+
+    <!-- Step-Through Floorboard -->
+    <path d="M 120 180 L 260 180 L 255 195 L 125 195 Z" fill="#27272a"/>
+
+    <!-- Rear Bodywork / Engine Cowl -->
+    <path d="M 60 160 Q 75 100 150 100 L 200 105 L 190 175 L 80 175 Z" fill="url(#scooterBody)"/>
+
+    <!-- Comfortable Scooter Seat -->
+    <path d="M 110 95 Q 160 90 220 105 L 210 120 L 100 115 Z" fill="#3f3f46" stroke="#18181b" stroke-width="2"/>
+
+    <!-- Front Apron & Steering Column -->
+    <path d="M 260 180 L 330 65 L 350 70 L 290 180 Z" fill="url(#scooterBody)"/>
+    <line x1="370" y1="185" x2="335" y2="60" stroke="#a1a1aa" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Handlebar & Headlight -->
+    <rect x="315" y="45" width="40" height="15" rx="5" fill="url(#scooterBody)"/>
+    <circle cx="355" cy="52" r="7" fill="#fef08a"/>
+    <line x1="305" y1="52" x2="365" y2="52" stroke="#27272a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tag / Badge -->
+  <rect x="290" y="420" width="220" height="34" rx="17" fill="#27272a" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="400" y="442" fill="#d8b4fe" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1.5">DRIVEEASE SCOOTER</text>
+</svg>
