@@ -20,11 +20,11 @@ export const verifyToken = (token: string): TokenPayload => {
 export const COOKIE_NAME = 'jwt_token';
 
 export const getCookieOptions = (): CookieOptions => {
-  const isProduction = env.NODE_ENV === 'production';
+  const isCrossOriginProd = env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
   return {
     httpOnly: true,
-    secure: isProduction,
-    sameSite: isProduction ? 'none' : 'lax',
+    secure: isCrossOriginProd,
+    sameSite: isCrossOriginProd ? 'none' : 'lax',
     maxAge: 24 * 60 * 60 * 1000, // 1 day
     path: '/'
   };

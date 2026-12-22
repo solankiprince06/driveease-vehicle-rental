@@ -1,10 +1,12 @@
 import axios, { AxiosError } from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, '');
+const rawApiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, '');
 
-if (!API_BASE_URL) {
+if (!rawApiUrl) {
   throw new Error('VITE_API_URL environment variable is not set');
 }
+
+const API_BASE_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
