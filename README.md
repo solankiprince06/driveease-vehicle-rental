@@ -95,14 +95,14 @@ npm run dev    # Start Vite development server
 
 ### 1. Backend (Render Web Service)
 - **Root Directory:** `server`
-- **Build Command:** `npm install && npm run build`
+- **Build Command:** `npm install --include=dev && npm run build`
 - **Start Command:** `npm start`
 - **Health Check Path:** `/api/health`
 - **Environment Variables:** `NODE_ENV`, `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL` (and `ADMIN_*` if running `npm run seed` via Render Shell)
 
 ### 2. Frontend (Render Static Site)
 - **Root Directory:** `client`
-- **Build Command:** `npm install && npm run build`
+- **Build Command:** `npm install --include=dev && npm run build`
 - **Publish Directory:** `dist`
 - **Environment Variables:** `VITE_API_URL` (pointing to your Render backend `/api` URL)
 - **Rewrite Rule (for React Router SPA):** Source `/*` → Destination `/index.html` (Rewrite)

@@ -11,8 +11,8 @@ import routes from './routes/index.js';
 
 const app = express();
 
-// Enable trust proxy in production (required behind Render/reverse proxies for secure cookies & rate limiting)
-if (env.NODE_ENV === 'production') {
+// Enable trust proxy in production or on Vercel (required behind reverse proxies for secure cookies & rate limiting)
+if (env.NODE_ENV === 'production' || process.env.VERCEL) {
   app.set('trust proxy', 1);
 }
 
@@ -39,6 +39,15 @@ app.use(cookieParser());
 // Data sanitization against NoSQL query injection
 app.use(mongoSanitize());
 
+// Root endpoint so visiting the backend base URL returns a clean status response
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'DriveEase Vehicle Rental API is running',
+    health: '/api/health'
+  });
+});
+
 // Health check endpoints (exempt from API rate limiting)
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
@@ -59,6 +68,16 @@ app.get('/health', (_req, res) => {
 
 // General Rate Limiting for all /api endpoints
 app.use('/api', apiLimiter);
+
+// Ensure MongoDB connection is ready before handling API routes (essential for serverless cold starts)
+app.use('/api', async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 // API Routes
 app.use('/api', routes);
@@ -100,6 +119,9 @@ const startServer = async () => {
   }
 };
 
-startServer();
+// Start local/traditional HTTP server (skipped in Vercel serverless environment)
+if (!process.env.VERCEL) {
+  startServer();
+}
 
 export default app;
